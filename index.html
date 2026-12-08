@@ -1,94 +1,24 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>个人云电脑 · 入口</title>
-<meta name="description" content="个人自建的云电脑入口页，仅本人与授权家人使用；不收集个人信息、不投放广告、不引导下载。">
-<meta name="robots" content="noindex,nofollow">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230F172A'/%3E%3Crect x='7' y='9' width='18' height='12' rx='2' fill='none' stroke='%2338BDF8' stroke-width='2'/%3E%3Cpath d='M12 25h8' stroke='%2338BDF8' stroke-width='2'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>此页面已不存在</title>
 <style>
-  :root{color-scheme:dark}
-  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
-       background:#0F172A;color:#E2E8F0;font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
-  .box{width:100%;max-width:420px;text-align:center;padding:32px 24px}
-  h1{font-size:22px;font-weight:600;margin:0 0 8px;letter-spacing:.5px}
-  .sub{font-size:13px;color:#94A3B8;margin:0 0 22px;line-height:1.7}
-  #go{display:inline-block;width:100%;max-width:320px;padding:14px 18px;border:0;border-radius:10px;
-      background:#38BDF8;color:#06283D;font-size:16px;font-weight:600;cursor:pointer}
-  #go:disabled{background:#1E40AF;color:#CBD5E1;cursor:default}
-  #host{margin:16px 0 0;font-size:12px;color:#7DD3FC;word-break:break-all;min-height:18px}
-  #tip{margin:10px 0 0;font-size:12px;color:#94A3B8;min-height:18px}
-  .foot{margin-top:26px;font-size:11px;color:#64748B;line-height:1.9}
-  .foot a{color:#7DD3FC;text-decoration:none}
+  html,body{height:100%;margin:0}
+  body{display:flex;align-items:center;justify-content:center;
+       background:#f5f6f8;color:#3b3f45;
+       font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+  .box{text-align:center;padding:0 24px}
+  .big{font-size:26px;font-weight:600;letter-spacing:1px}
+  .sub{margin-top:14px;font-size:14px;color:#9aa0a8}
 </style>
 </head>
 <body>
-<div class="box">
-  <h1>个人云电脑</h1>
-  <p class="sub">这是自建的个人云电脑入口页，只给自己和家人用。<br>不收集个人信息，不投放广告，不引导下载任何第三方应用。</p>
-  <button id="go" disabled>正在读取当前地址…</button>
-  <p id="host"></p>
-  <p id="tip">地址读取到后点按钮即可进入。</p>
-  <div class="foot">
-    入口地址由本人设备动态发布，每次重启会变化，故本页只做跳转。<br>
-    <a href="privacy.html">隐私与用途说明</a>
+  <div class="box">
+    <div class="big">此页面已不存在</div>
+    <div class="sub">该地址已停用</div>
   </div>
-</div>
-<script>
-(function () {
-  var SOURCES = [
-    { url: "https://api.github.com/repos/sunsunyong11/cloudpc-entry/contents/entry.json", wrap: true },
-    { url: "entry.json?v=" + Date.now(), wrap: false }
-  ];
-  var btn = document.getElementById("go");
-  var hostEl = document.getElementById("host");
-  var tip = document.getElementById("tip");
-  var target = null;
-
-  function pick(body) {
-    var js = JSON.parse(body);
-    if (js.host) return js.host;
-    if (js.content) {
-      var decoded = atob(js.content.replace(/\s/g, ""));
-      return JSON.parse(decoded).host;
-    }
-    return null;
-  }
-
-  function ready(host) {
-    if (!host) return false;
-    target = "https://" + host + "/";
-    hostEl.textContent = host;
-    btn.disabled = false;
-    btn.textContent = "进入云电脑";
-    tip.textContent = "点击后跳转到当前入口地址。";
-    return true;
-  }
-
-  function attempt(i) {
-    if (i >= SOURCES.length) {
-      tip.textContent = "地址读取失败，请检查网络后刷新本页。";
-      btn.textContent = "读取失败，点此重试";
-      btn.disabled = false;
-      return;
-    }
-    var s = SOURCES[i];
-    fetch(s.url, { cache: "no-store" })
-      .then(function (r) { return r.ok ? r.text() : null; })
-      .then(function (txt) { if (txt && ready(pick(txt))) return; attempt(i + 1); })
-      .catch(function () { attempt(i + 1); });
-  }
-
-  btn.addEventListener("click", function () {
-    if (target) { location.href = target; return; }
-    btn.disabled = true;
-    btn.textContent = "正在重试…";
-    attempt(0);
-  });
-
-  attempt(0);
-})();
-</script>
 </body>
 </html>
